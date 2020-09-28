@@ -147,3 +147,5 @@ private EventHandler lambdaUndo = (object sender, EventArgs e) =&gt; if(richText
 
 </div>
 <p>Esta es la entrada de este artículo: <a href="http://www.elguillemola.com/2020/09/crear-metodos-de-evento-con-expresiones-lambda-para-asignarlos-manualmente-vb-y-c/" target="_blank">Crear métodos de evento con expresiones lambda para asignarlos manualmente (VB y C#)</a></p>
+
+***
