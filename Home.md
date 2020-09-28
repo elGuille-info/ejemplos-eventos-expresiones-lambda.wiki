@@ -3,7 +3,6 @@
     text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;">
 <h1 >Crear métodos de evento con expresiones lambda para asignarlos manualmente (VB y C#)</h1>
 <div>
-
 <p>Pues eso… hoy te voy a explicar cómo crear métodos lambda (o métodos de evento que usan expresiones lambda) para asignar a los eventos de los controles. Esto lo estoy usando últimamente hasta que la gente de Visual Studio mejore el diseñador de formularios para .NET 5.0 (y .NET Core 3.1) ya que… deja mucho que desear y da muchos quebraderos de cabeza… nada que ver con el diseñador de WinForm (Windows.Forms Designer) de .NET Framework.</p>
 <p>Pero aparte de que el editor tenga sus cosas que hay que arreglar… y la verdad no sé si lo arreglarán, ya que ni con el diseñador de formularios de C# va bien. Y no ya porque esté usando el Visual Studio 2019 Preview (actualmente tengo instalada la versión 16.8.0 Preview 3.1, que es la última que hay a día de hoy 28 de septiembre de 2020), si no porque tampoco va en la versión normal de Visual Studio y con el .NET Core soportado, que es la versión 3.1. </p>
 <p>Antes de seguir con el código de ejemplo, te explico lo que dice la documentación de Microsoft (Microsoft docs) sobre las <a rel="noreferrer noopener" href="https://docs.microsoft.com/es-es/dotnet/visual-basic/programming-guide/language-features/procedures/lambda-expressions" target="_blank">expresiones lambda en Visual Basic</a>.</p>
@@ -18,13 +17,14 @@
 <p></p>
 <h2>Ejemplos de expresiones lambda</h2>
 <p>Imagina que quieres asignar al evento <strong>Click</strong> de un botón llamado <strong>buttonAbrir</strong> y cuando se produzca quieres indicarle que llame al método <strong>Abrir</strong>, en lugar de crear un método específico, que de forma predeterminada tendrá el siguiente aspecto:</p>
-<pre style="font-family:Consolas;font-size:11.0pt; font-weight:semi-bold; white-space: pre-wrap;"><span style="color:#0000FF">Private</span> <span style="color:#0000FF">Sub</span> <b><span style="color:#765528">buttonAbrir_Click</span></b>(<span style="color:#416EB2">sender</span> <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#0000FF">Object</span>, e <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#008080">EventArgs</span>) <span style="color:#0000FF">Handles</span> buttonAbrir.Click<br>    <b><span style="color:#765528">Abrir</span></b>()<br><span style="color:#0000FF">End</span> <span style="color:#0000FF">Sub</span>
+<pre style="font-family:Consolas;font-size:11.0pt; font-weight:semi-bold; white-space: pre-wrap;">
+<span style="color:#0000FF">Private</span> <span style="color:#0000FF">Sub</span> <b><span style="color:#765528">buttonAbrir_Click</span></b>(<span style="color:#416EB2">sender</span> <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#0000FF">Object</span>, e <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#008080">EventArgs</span>) <span style="color:#0000FF">Handles</span> buttonAbrir.Click<br>    <b><span style="color:#765528">Abrir</span></b>()<br><span style="color:#0000FF">End</span> <span style="color:#0000FF">Sub</span>
 </pre>
 <p>Puedes hacerlo de esta otra forma (por ejemplo dentro del evento <strong>Load</strong> del formulario):</p>
 <pre style="font-family:Consolas;font-size:11.0pt; font-weight:semi-bold">
 <span style="color:#0000FF">Private</span> <span style="color:#0000FF">Sub</span> <span style="color:#765528">Form1_Load</span><span style="color:#000000">(</span><span style="color:#416EB2">sender</span> <span style="color:#0000FF">As</span> <span style="color:#0000FF">Object</span><span style="color:#000000">,</span> <span style="color:#416EB2">e</span> <span style="color:#0000FF">As</span> <span style="color:#008080">EventArgs</span><span style="color:#000000">)</span> <span style="color:#0000FF">Handles</span> <span style="color:#0000FF">Me</span><span style="color:#000000">.Load</span>
 
-    <span style="font-weight:bold; background:#f0f0f0; padding:0.5em"><span style="color:#0000FF">AddHandler</span> <span style="color:#000000">buttonAbrir.Click,</span> <span style="color:#0000FF">Sub</span><span style="color:#000000">()</span> <span style="color:#765528">Abrir</span><span style="color:#000000">()</span></span>
+    <b><span style="color:#0000FF">AddHandler</span> <span style="color:#000000">buttonAbrir.Click,</span> <span style="color:#0000FF">Sub</span><span style="color:#000000">()</span> <span style="color:#765528">Abrir</span><span style="color:#000000">()</span></b>
 
 <span style="color:#0000FF">End</span> <span style="color:#0000FF">Sub</span>
 </pre>
