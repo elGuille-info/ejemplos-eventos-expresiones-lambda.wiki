@@ -22,11 +22,11 @@
 </pre>
 <p>Puedes hacerlo de esta otra forma (por ejemplo dentro del evento <strong>Load</strong> del formulario):</p>
 <pre style="font-family:Consolas;font-size:11.0pt; font-weight:semi-bold">
-<span style="color:#0000FF">Private</span> <span style="color:#0000FF">Sub</span> <span style="color:#765528">Form1_Load</span><span style="color:#000000">(</span><span style="color:#416EB2">sender</span> <span style="color:#0000FF">As</span> <span style="color:#0000FF">Object</span><span style="color:#000000">,</span> <span style="color:#416EB2">e</span> <span style="color:#0000FF">As</span> <span style="color:#008080">EventArgs</span><span style="color:#000000">)</span> <span style="color:#0000FF">Handles</span> <span style="color:#0000FF">Me</span><span style="color:#000000">.Load</span>
+Private Sub Form1_Load(sender As Object, e As EventArgs) Handles Me.Load
 
-    <b><span style="color:#0000FF">AddHandler</span> <span style="color:#000000">buttonAbrir.Click,</span> <span style="color:#0000FF">Sub</span><span style="color:#000000">()</span> <span style="color:#765528">Abrir</span><span style="color:#000000">()</span></b>
+    AddHandler buttonAbrir.Click, Sub() Abrir()
 
-<span style="color:#0000FF">End</span> <span style="color:#0000FF">Sub</span>
+End Sub
 </pre>
 <p>En este último de ejemplo, se crear el método de evento usando una expresión lambda, que como ves solamente usa <strong>Sub()</strong>, sin argumentos. Esto es así porque Visual Basic lo permite. Si eso mismo se hiciera con C# habría que indicar expresamente los parámetros de esa expresión lambda, aquí te muestro el mismo código (o casi) pero para C#.</p>
 <pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold">
