@@ -38,16 +38,15 @@ End Sub
 <span style="color:#0000FF">this</span>.Load += <b><span style="color:#765528">Form1_Load</span></b>;</span>
 </pre>
 <p>Todo este código mostrado sería la forma más simple de asignar una expresión lambda para indicar el método que manejará el evento.</p>
+
 <h2>Utilizar el mismo método de evento (o expresión lambda) en varios controles</h2>
 <p>Pero imagina que quieres hacer la misma asignación de una expresión lambda en varios controles.</p>
 <p>Si los controles están declarados con <strong>WithEvents</strong> y estás usando el diseñador de Windows Forms de Visual Studio para una aplicación de .NET Framework, podrías hacer algo como esto para que el método <strong>variosUndo_Click</strong> que para manejar los eventos de un botón llamado <strong>buttonUndo</strong> y para un menú con nombre <strong>menuUndo</strong> estaría definido de esta forma:</p>
 <pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold">
-<span style="color:#0000FF">Private</span> <span style="color:#0000FF">Sub</span> <b><span style="color:#765528">variosUndo_Click</span></b>(<span style="color:#416EB2">sender</span> <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#0000FF">Object</span>, e <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#008080">EventArgs</span>) _
-
-                    <span style="font-weight:bold; background:#f0f0f0; padding:0.5em"><span style="color:#0000FF">Handles</span> <span style="color:#4030A0">buttonUndo</span>.Click, <span style="color:#4030A0">menuUndo</span>.Click</span>
-
-    <span style="color:#8F08C4">If</span> richTextBoxCodigo.CanUndo <span style="color:#8F08C4">Then</span> richTextBoxCodigo.<b><span style="color:#765528">Undo</span></b>()
-<span style="color:#0000FF">End</span> <span style="color:#0000FF">Sub</span>
+Private Sub variosUndo_Click(sender As Object, e As EventArgs) _
+                    Handles buttonUndo.Click, menuUndo.Click
+    If richTextBoxCodigo.CanUndo Then richTextBoxCodigo.Undo()
+End Sub
 </pre>
 <p><em><strong>Nota:</strong><br>En C# (que yo sepa) no hay equivalente para esto, habría que asignar de forma independiente cada manejador de evento.</em></p>
 <p>Sigamos con el código para usar una expresión lambda para hacer lo mismo que en el ejemplo anterior.</p>
@@ -73,25 +72,23 @@ End Sub
 <h3>C# no permite definir expresiones lambda a nivel de clase si accede a miembros no estáticos</h3>
 <p>En C# no podemos definir la expresión lambda a nivel de clase si accede a un miembro no estático de dicha clase. En VB si se puede (como has podido comprobar).<br>Así que, si queremos definirlo a nivel de clase, habrá que tener en cuenta que si accede a algún control u otro objeto declarado en esa clase, deben estar definidos con la cláusula <strong>static</strong>.</p>
 <p>Aquí tienes la forma de hacer lo mismo que en el código de Visual Basic (he añadido la definición de <strong>richTextBoxCodigo</strong> como estático (compartido, <strong>Shared</strong> en Visual Basic):</p>
-<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold; white-space: pre-wrap;">
-<span style="color:#006400">// En C# no permite declararlo fuera del cuerpo de un método</span>
-<span style="color:#006400">// si no, da error de que el control no está definido (debe ser static)</span>
-<span style="color:#006400">// A field initializer cannot reference the non-static field, method or property 'Form1.richTextBoxCodigo'</span>
-<span style="color:#006400">// por tanto: definiendo el richtextbox como static ya funciona</span>
+<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold;">
+// En C# no permite declararlo fuera del cuerpo de un método
+// si no, da error de que el control no está definido (debe ser static)
+// A field initializer cannot reference the non-static field, method or property 'Form1.richTextBoxCodigo'
+// por tanto: definiendo el richtextbox como static ya funciona
 
-<span style="color:#0000FF">private</span> <span style="color:#0000FF">static</span> <b><span style="color:#008080">RichTextBox</span></b> <b><span style="color:#765528">richTextBoxCodigo</span></b>;
+private static RichTextBox richTextBoxCodigo;
 
-<span style="color:#0000FF">private</span> <span style="color:#008080">EventHandler</span> lambdaUndo = 
-            (<span style="color:#0000FF">object</span> <span style="color:#416EB2">sender</span>, <b><span style="color:#008080">EventArgs</span></b> e) =&gt; 
+private EventHandler lambdaUndo = 
+            (object sender, EventArgs e) => 
             {
-                  <span style="color:#8F08C4">if</span>(<b><span style="color:#765528"><b><span style="color:#765528">richTextBoxCodigo</span></b></span></b>.CanUndo) <b><span style="color:#765528"><b><span style="color:#765528">richTextBoxCodigo</span></b></span></b>.<b><span style="color:#765528">Undo</span></b>();
+                  if(richTextBoxCodigo.CanUndo) richTextBoxCodigo.Undo();
             };
 
-
-    <span style="color:#006400">// Usando expresión lambda definida previamente</span>
+    // Usando expresión lambda definida previamente
     buttonUndo.Click += lambdaUndo;
     menuUndo.Click += lambdaUndo;
-
 </pre>
 <blockquote class="wp-block-quote is-style-default"><p><strong>Nota:</strong><br>Al definir los parámetros de la expresión lambda en C# no es necesario indicar el tipo de datos de cada argumento, con indicar los nombres de los identificadores (variables) es suficiente, tal como te moestraré en otro ejemplo.</p></blockquote>
 <p></p>
