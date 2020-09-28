@@ -23,9 +23,7 @@
 <p>Puedes hacerlo de esta otra forma (por ejemplo dentro del evento <strong>Load</strong> del formulario):</p>
 <pre style="font-family:Consolas;font-size:11.0pt; font-weight:semi-bold">
 Private Sub Form1_Load(sender As Object, e As EventArgs) Handles Me.Load
-
     AddHandler buttonAbrir.Click, Sub() Abrir()
-
 End Sub
 </pre>
 <p>En este último de ejemplo, se crear el método de evento usando una expresión lambda, que como ves solamente usa <strong>Sub()</strong>, sin argumentos. Esto es así porque Visual Basic lo permite. Si eso mismo se hiciera con C# habría que indicar expresamente los parámetros de esa expresión lambda, aquí te muestro el mismo código (o casi) pero para C#.</p>
