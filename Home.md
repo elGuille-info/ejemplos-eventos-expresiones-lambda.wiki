@@ -1,18 +1,3 @@
-<!DOCTYPE html>
-
-<html lang="es" class="no-touch"><!--<![endif]-->
-<head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=0.85" />
-<title>Crear métodos de evento con expresiones lambda para asignarlos manualmente (VB y C#) | elGuille mola</title>
-<style>
-pre{
-padding:10pt;
-background:#f8fafa;
-font-size:12pt;
-}
-</style
-</head>
 <body style="width: 70% ;margin-left:10%; padding:4em; font-weight:semi-bold; font-size:large;
     font-family: Segoe UI,SegoeUI,Helvetica Neue,Helvetica,Arial,sans-serif;
     text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased;">
@@ -149,8 +134,5 @@ private EventHandler lambdaUndo = (object sender, EventArgs e) =&gt; if(richText
 <p></p>
 <p>Nos vemos.<br>Guillermo</p>
 
-</div><!-- .entry-content -->
-<p>
-Esta es la entrada de este artículo: <a href="http://www.elguillemola.com/2020/09/crear-metodos-de-evento-con-expresiones-lambda-para-asignarlos-manualmente-vb-y-c/" target="_blank">Crear métodos de evento con expresiones lambda para asignarlos manualmente (VB y C#)</a>
-</p>
-</html>
+</div>
+<p>Esta es la entrada de este artículo: <a href="http://www.elguillemola.com/2020/09/crear-metodos-de-evento-con-expresiones-lambda-para-asignarlos-manualmente-vb-y-c/" target="_blank">Crear métodos de evento con expresiones lambda para asignarlos manualmente (VB y C#)</a></p>
