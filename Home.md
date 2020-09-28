@@ -21,26 +21,30 @@
 <pre style="font-family:Consolas;font-size:11.0pt; font-weight:semi-bold; white-space: pre-wrap;"><span style="color:#0000FF">Private</span> <span style="color:#0000FF">Sub</span> <b><span style="color:#765528">buttonAbrir_Click</span></b>(<span style="color:#416EB2">sender</span> <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#0000FF">Object</span>, e <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#008080">EventArgs</span>) <span style="color:#0000FF">Handles</span> buttonAbrir.Click<br>    <b><span style="color:#765528">Abrir</span></b>()<br><span style="color:#0000FF">End</span> <span style="color:#0000FF">Sub</span>
 </pre>
 <p>Puedes hacerlo de esta otra forma (por ejemplo dentro del evento <strong>Load</strong> del formulario):</p>
-<pre style="font-family:Consolas;font-size:11.0pt; font-weight:semi-bold"><span style="color:#0000FF">Private</span> <span style="color:#0000FF">Sub</span> <span style="color:#765528">Form1_Load</span><span style="color:#000000">(</span><span style="color:#416EB2">sender</span> <span style="color:#0000FF">As</span> <span style="color:#0000FF">Object</span><span style="color:#000000">,</span> <span style="color:#416EB2">e</span> <span style="color:#0000FF">As</span> <span style="color:#008080">EventArgs</span><span style="color:#000000">)</span> <span style="color:#0000FF">Handles</span> <span style="color:#0000FF">Me</span><span style="color:#000000">.Load</span>
+<pre style="font-family:Consolas;font-size:11.0pt; font-weight:semi-bold">
+<span style="color:#0000FF">Private</span> <span style="color:#0000FF">Sub</span> <span style="color:#765528">Form1_Load</span><span style="color:#000000">(</span><span style="color:#416EB2">sender</span> <span style="color:#0000FF">As</span> <span style="color:#0000FF">Object</span><span style="color:#000000">,</span> <span style="color:#416EB2">e</span> <span style="color:#0000FF">As</span> <span style="color:#008080">EventArgs</span><span style="color:#000000">)</span> <span style="color:#0000FF">Handles</span> <span style="color:#0000FF">Me</span><span style="color:#000000">.Load</span>
 
     <span style="font-weight:bold; background:#f0f0f0; padding:0.5em"><span style="color:#0000FF">AddHandler</span> <span style="color:#000000">buttonAbrir.Click,</span> <span style="color:#0000FF">Sub</span><span style="color:#000000">()</span> <span style="color:#765528">Abrir</span><span style="color:#000000">()</span></span>
 
 <span style="color:#0000FF">End</span> <span style="color:#0000FF">Sub</span>
 </pre>
 <p>En este último de ejemplo, se crear el método de evento usando una expresión lambda, que como ves solamente usa <strong>Sub()</strong>, sin argumentos. Esto es así porque Visual Basic lo permite. Si eso mismo se hiciera con C# habría que indicar expresamente los parámetros de esa expresión lambda, aquí te muestro el mismo código (o casi) pero para C#.</p>
-<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold"><span style="color:#0000FF">private</span> <span style="color:#0000FF">void</span> <b><span style="color:#765528">Form1_Load</span></b>(<span style="color:#0000FF">object</span> <span style="color:#416EB2">sender</span>, <b><span style="color:#008080">EventArgs</span></b> e)
+<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold">
+<span style="color:#0000FF">private</span> <span style="color:#0000FF">void</span> <b><span style="color:#765528">Form1_Load</span></b>(<span style="color:#0000FF">object</span> <span style="color:#416EB2">sender</span>, <b><span style="color:#008080">EventArgs</span></b> e)
 {
     <span style="font-weight:bold; background:#f0f0f0; padding:0.5em">buttonAbrir.Click += (<span style="color:#0000FF">object</span> o, <b><span style="color:#008080">EventArgs</span></b> e) =&gt; <b><span style="color:#765528">Abrir</span></b>();</span>
 }
 </pre>
 <p>El casi, es porque en algún sitio del código de C# hay que asignar el método <strong>Form1_Load</strong> al evento <strong>Load</strong> del formulario (que sería el equivalente al <strong>Handles Me.Load</strong> del código de Visual Basic):</p>
-<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold"><span style="font-weight:bold; background:#f0f0f0; padding:0.5em"><span style="color:#0000FF">this</span>.Load += <b><span style="color:#765528">Form1_Load</span></b>;</span>
+<pre style="font-family:Consolas; font-size:11.0pt; font-weight:bold; background:#f0f0f0; padding:0.5em">
+<span style="color:#0000FF">this</span>.Load += <b><span style="color:#765528">Form1_Load</span></b>;</span>
 </pre>
 <p>Todo este código mostrado sería la forma más simple de asignar una expresión lambda para indicar el método que manejará el evento.</p>
 <h2>Utilizar el mismo método de evento (o expresión lambda) en varios controles</h2>
 <p>Pero imagina que quieres hacer la misma asignación de una expresión lambda en varios controles.</p>
 <p>Si los controles están declarados con <strong>WithEvents</strong> y estás usando el diseñador de Windows Forms de Visual Studio para una aplicación de .NET Framework, podrías hacer algo como esto para que el método <strong>variosUndo_Click</strong> que para manejar los eventos de un botón llamado <strong>buttonUndo</strong> y para un menú con nombre <strong>menuUndo</strong> estaría definido de esta forma:</p>
-<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold"><span style="color:#0000FF">Private</span> <span style="color:#0000FF">Sub</span> <b><span style="color:#765528">variosUndo_Click</span></b>(<span style="color:#416EB2">sender</span> <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#0000FF">Object</span>, e <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#008080">EventArgs</span>) _
+<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold">
+<span style="color:#0000FF">Private</span> <span style="color:#0000FF">Sub</span> <b><span style="color:#765528">variosUndo_Click</span></b>(<span style="color:#416EB2">sender</span> <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#0000FF">Object</span>, e <span style="color:#0000FF"><span style="color:#0000FF">As</span></span> <span style="color:#008080">EventArgs</span>) _
 
                     <span style="font-weight:bold; background:#f0f0f0; padding:0.5em"><span style="color:#0000FF">Handles</span> <span style="color:#4030A0">buttonUndo</span>.Click, <span style="color:#4030A0">menuUndo</span>.Click</span>
 
@@ -50,17 +54,20 @@
 <p><em><strong>Nota:</strong><br>En C# (que yo sepa) no hay equivalente para esto, habría que asignar de forma independiente cada manejador de evento.</em></p>
 <p>Sigamos con el código para usar una expresión lambda para hacer lo mismo que en el ejemplo anterior.</p>
 <p>Lo primero es definir la expresión lambda:</p>
-<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold"><span style="color:#0000FF">Private</span> lambdaUndo <span style="color:#0000FF"><span style="color:#0000FF"><span style="color:#0000FF">As</span></span></span> <span style="color:#008080">EventHandler</span> =  _
+<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold">
+<span style="color:#0000FF">Private</span> lambdaUndo <span style="color:#0000FF"><span style="color:#0000FF"><span style="color:#0000FF">As</span></span></span> <span style="color:#008080">EventHandler</span> =  _
            <span style="color:#0000FF">Sub</span>(<span style="color:#416EB2">sender</span> <span style="color:#0000FF"><span style="color:#0000FF"><span style="color:#0000FF">As</span></span></span> <span style="color:#0000FF">Object</span>, e <span style="color:#0000FF"><span style="color:#0000FF"><span style="color:#0000FF">As</span></span></span> <span style="color:#008080">EventArgs</span>) _
                <span style="color:#8F08C4">If</span> richTextBoxCodigo.CanUndo <span style="color:#8F08C4">Then</span> richTextBoxCodigo.<b><span style="color:#765528">Undo</span></b>()
 </pre>
 <p><em><strong>Nota:</strong><br>He usado los guiones bajos para que el código sea más legible.<br>La he declarado explícitamente como del tipo <strong>EventHandler</strong> porque están declaradas en el cuerpo del la clase. Si estuviese dentro de un método puedes declararlas con:<br><strong>Dim lambdaUndo = Sub</strong>…</em></p>
 <p>Y la asignación a los eventos de esos dos controles antes mencionados (<strong>buttonUndo</strong> y  <strong>menuUndo</strong>) la haremos de esta forma:</p>
-<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold"><span style="color:#0000FF">AddHandler</span> buttonUndo.Click, lambdaUndo
+<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold">
+<span style="color:#0000FF">AddHandler</span> buttonUndo.Click, lambdaUndo
 <span style="color:#0000FF">AddHandler</span> menuUndo.Click, lambdaUndo
 </pre>
 <p>Y ya que estamos, y para terminar, te muestro el equivalente al código anterior, pero sin haber declarado la variable (con la expresión lambda) lambdaUndo:</p>
-<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold"><span style="color:#006400">' Usando expresión lambda no definida previamente</span>
+<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold">
+<span style="color:#006400">' Usando expresión lambda no definida previamente</span>
 <span style="color:#0000FF">AddHandler</span> <span style="color:#4030A0">buttonUndo</span>.<span style="color:#4030A0">Click</span>, _<br>&nbsp;          <span style="color:#0000FF">Sub</span>() <span style="color:#0000FF">If</span> <span style="color:#4030A0"><span style="color:#4030A0">richTextBoxCodigo</span></span>.<span style="color:#4030A0">CanUndo</span> <span style="color:#0000FF">Then</span> <span style="color:#4030A0"><span style="color:#4030A0">richTextBoxCodigo</span></span>.<span style="color:#4030A0">Undo</span>()
 <span style="color:#0000FF">AddHandler</span> <span style="color:#4030A0">menuUndo</span>.<span style="color:#4030A0">Click</span>, _<br>&nbsp;          <span style="color:#0000FF">Sub</span>() <span style="color:#0000FF">If</span> <span style="color:#4030A0"><span style="color:#4030A0">richTextBoxCodigo</span></span>.<span style="color:#4030A0">CanUndo</span> <span style="color:#0000FF">Then</span> <span style="color:#4030A0"><span style="color:#4030A0">richTextBoxCodigo</span></span>.<span style="color:#4030A0">Undo</span>()
 </pre>
@@ -68,7 +75,8 @@
 <h3>C# no permite definir expresiones lambda a nivel de clase si accede a miembros no estáticos</h3>
 <p>En C# no podemos definir la expresión lambda a nivel de clase si accede a un miembro no estático de dicha clase. En VB si se puede (como has podido comprobar).<br>Así que, si queremos definirlo a nivel de clase, habrá que tener en cuenta que si accede a algún control u otro objeto declarado en esa clase, deben estar definidos con la cláusula <strong>static</strong>.</p>
 <p>Aquí tienes la forma de hacer lo mismo que en el código de Visual Basic (he añadido la definición de <strong>richTextBoxCodigo</strong> como estático (compartido, <strong>Shared</strong> en Visual Basic):</p>
-<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold; white-space: pre-wrap;"><span style="color:#006400">// En C# no permite declararlo fuera del cuerpo de un método</span>
+<pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold; white-space: pre-wrap;">
+<span style="color:#006400">// En C# no permite declararlo fuera del cuerpo de un método</span>
 <span style="color:#006400">// si no, da error de que el control no está definido (debe ser static)</span>
 <span style="color:#006400">// A field initializer cannot reference the non-static field, method or property 'Form1.richTextBoxCodigo'</span>
 <span style="color:#006400">// por tanto: definiendo el richtextbox como static ya funciona</span>
@@ -90,10 +98,12 @@
 <blockquote class="wp-block-quote is-style-default"><p><strong>Nota:</strong><br>Al definir los parámetros de la expresión lambda en C# no es necesario indicar el tipo de datos de cada argumento, con indicar los nombres de los identificadores (variables) es suficiente, tal como te moestraré en otro ejemplo.</p></blockquote>
 <p></p>
 <p>Una cosa interesante, y <strong>a tener en cuenta</strong>, en la definición de la expresión lambda asignada a la variable <strong>lambdaUndo</strong> es que se usa una expresión <strong>if</strong> como resultado. En ese caso es obligatorio usar las llaves de apertura y cierre: <strong>{ }</strong>;, si no, dará error.<br>Cuando se usa una llamada a un método no es necesario ponerlo entre las llaves.</p>
-<p>Lo de interesante en el párrafo anterior es porque en los ejemplos que vi en internet, para saber porqué no podía declarar (sin errores) esa expresión lambda, no encontré ninguno que usara una expresión al estilo del <strong>if</strong>, todos los ejemplos eran usando llamadas a métodos o como si fuesen la definición de una llamada a un método. Y además el único ejemplo que me topé definiendo la expresión lambda en el cuerpo de la clase, llamaba a <strong>MessageBox</strong> y nada que me aclarara las dudas.</p><div class="google-auto-placed ap_container" style="width: 100%; height: auto; clear: both; text-align: center;"><ins data-ad-format="auto" class="adsbygoogle adsbygoogle-noablate" data-ad-client="ca-pub-3672683940926460" data-adsbygoogle-status="done" style="display: block; margin: auto; background-color: transparent; height: 0px;"><ins id="aswift_2_expand" style="display: inline-table; border: none; height: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; width: 625px; background-color: transparent;"><ins id="aswift_2_anchor" style="display: block; border: none; height: 0px; margin: 0px; padding: 0px; position: relative; visibility: visible; width: 625px; background-color: transparent; overflow: hidden; opacity: 0;"><iframe id="aswift_2" name="aswift_2" style="left:0;position:absolute;top:0;border:0;width:625px;height:280px;" sandbox="allow-forms allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation" width="625" height="280" frameborder="0" src="./Crear métodos de evento con expresiones lambda para asignarlos manualmente (VB y C#) _ elGuille mola_files/ads(1).html" marginwidth="0" marginheight="0" vspace="0" hspace="0" allowtransparency="true" scrolling="no" allowfullscreen="true" data-google-container-id="a!2" data-google-query-id="CPWAtZyZi-wCFVaDhQodpw4MqQ" data-load-complete="true"></iframe></ins></ins></ins></div>
+<p>Lo de interesante en el párrafo anterior es porque en los ejemplos que vi en internet, para saber porqué no podía declarar (sin errores) esa expresión lambda, no encontré ninguno que usara una expresión al estilo del <strong>if</strong>, todos los ejemplos eran usando llamadas a métodos o como si fuesen la definición de una llamada a un método. Y además el único ejemplo que me topé definiendo la expresión lambda en el cuerpo de la clase, llamaba a <strong>MessageBox</strong> y nada que me aclarara las dudas.</p>
+
 <p>Sí, puedes estar pensando que si hubiese hecho caso al mensaje ese de que un inicializador de un campo no puede referenciar a un método no estático, etc. (<em>A field initializer cannot reference the non-static field, method or property ‘Form1.richTextBoxCodigo’</em>) me lo decía todo, pero es que antes de que me mostrase ese mensaje me decía un montón de cosas que no tenían nada que ver con eso.</p>
 <p>Aquí tienes todos los errores que mostraba al asignar ese método anónimo sin usar las llavecitas de las narices… <img src="./Crear métodos de evento con expresiones lambda para asignarlos manualmente (VB y C#) _ elGuille mola_files/wlEmoticon-eyerollingsmile.png"></p>
-<pre style="font-family:Consolas; font-size:11.0pt; overflow-wrap:break-word; white-space: pre-wrap; font-weight:semi-bolder">Lista de los errores mostrados al no usar las llaves alrededor de la expresión if.
+<pre style="font-family:Consolas; font-size:11.0pt; overflow-wrap:break-word; white-space: pre-wrap; font-weight:semi-bolder">
+Lista de los errores mostrados al no usar las llaves alrededor de la expresión if.
 Y todos en la misma línea (la 39) que es la que define lambdaUno de esta forma (que ya sabemos que es errónea):
 private EventHandler lambdaUndo = (object sender, EventArgs e) =&gt; if(richTextBoxCodigo.CanUndo) richTextBoxCodigo.Undo();
 
@@ -111,7 +121,8 @@ private EventHandler lambdaUndo = (object sender, EventArgs e) =&gt; if(richText
 <p></p>
 <p>La otra solución es definir esa expresión lambda dentro del método que sea, por ejemplo Form1_Load.<br>En este caso <strong>no tenemos que definir</strong> el control <strong>richTextBoxCodigo</strong> como <strong>static</strong> y la expresión lambda la definimos dentro del evento Load del formulario.<br>Esto está bien si no necesitamos usar esa expresión lambda <em>imbuida</em> en una variable en algún otro método de esa clase.</p>
 <p>Este sería el código de ejemplo:</p>
-<pre style="font-family:Consolas; font-size: 11pt; font-weight:semi-bold">    <span style="color:#0000FF">private</span> <span style="color:#0000FF">void</span> <b><span style="color:#765528">Form1_Load</span></b>(<span style="color:#0000FF">object</span> <span style="color:#416EB2">sender</span>, <b><span style="color:#008080">EventArgs</span></b> e)
+<pre style="font-family:Consolas; font-size: 11pt; font-weight:semi-bold">
+    <span style="color:#0000FF">private</span> <span style="color:#0000FF">void</span> <b><span style="color:#765528">Form1_Load</span></b>(<span style="color:#0000FF">object</span> <span style="color:#416EB2">sender</span>, <b><span style="color:#008080">EventArgs</span></b> e)
     {
 
         <span style="color:#008080">EventHandler</span> <span style="color:#416EB2">lambdaUndo</span> = (<span style="color:#416EB2">sender, e</span>) =&gt; 
