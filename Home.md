@@ -32,7 +32,7 @@
 <pre style="font-family:Consolas; font-size:11.0pt; font-weight:semi-bold">
 <span style="color:#0000FF">private</span> <span style="color:#0000FF">void</span> <b><span style="color:#765528">Form1_Load</span></b>(<span style="color:#0000FF">object</span> <span style="color:#416EB2">sender</span>, <b><span style="color:#008080">EventArgs</span></b> e)
 {
-    <span style="font-weight:bold; background:#f0f0f0; padding:0.5em">buttonAbrir.Click += (<span style="color:#0000FF">object</span> o, <b><span style="color:#008080">EventArgs</span></b> e) =&gt; <b><span style="color:#765528">Abrir</span></b>();</span>
+    buttonAbrir.Click += (<span style="color:#0000FF">object</span> o, <b><span style="color:#008080">EventArgs</span></b> e) =&gt; <b><span style="color:#765528">Abrir</span></b>();
 }
 </pre>
 <p>El casi, es porque en algún sitio del código de C# hay que asignar el método <strong>Form1_Load</strong> al evento <strong>Load</strong> del formulario (que sería el equivalente al <strong>Handles Me.Load</strong> del código de Visual Basic):</p>
